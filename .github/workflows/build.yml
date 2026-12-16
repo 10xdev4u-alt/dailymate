@@ -68,7 +68,8 @@ jobs:
   web:
     name: Publish web build
     needs: verify
-    if: github.event_name != 'pull_request'
+    # Pages only deploys from the default branch, never from a tag or a PR.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
