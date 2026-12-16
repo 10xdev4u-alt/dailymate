@@ -130,3 +130,5 @@ class NativeReminderService implements ReminderService {
   /// down into a stable number.
   int _notificationIdFor(String taskId) => taskId.hashCode & 0x7fffffff;
 }
+
+ReminderService createPlatformReminderService() => NativeReminderService();

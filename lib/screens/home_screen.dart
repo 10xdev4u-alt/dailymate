@@ -27,13 +27,15 @@ class HomeScreen extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final now = DateTime.now();
     final todayTasks = state.todayTasks;
-    final preview = todayTasks.take(_previewLimit).toList();
-    final hiddenCount = todayTasks.length - preview.length;
+    final openTasks = todayTasks.where((task) => !task.completed).toList();
+    final preview = openTasks.take(_previewLimit).toList();
+    final hiddenCount = openTasks.length - preview.length;
 
     return Scaffold(
       appBar: AppBar(
         title: const BrandLockup(),
         toolbarHeight: 64,
+        automaticallyImplyLeading: false,
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 120),
@@ -62,9 +64,13 @@ class HomeScreen extends StatelessWidget {
           const SizedBox(height: 10),
           if (preview.isEmpty)
             EmptyState(
-              icon: Icons.event_available_rounded,
-              title: 'Nothing scheduled today',
-              message: 'Add a task and DailyMate will keep an eye on the clock for you.',
+              icon: todayTasks.isEmpty
+                  ? Icons.event_available_rounded
+                  : Icons.task_alt_rounded,
+              title: todayTasks.isEmpty ? 'Nothing scheduled today' : 'Everything is done',
+              message: todayTasks.isEmpty
+                  ? 'Add a task and DailyMate will keep an eye on the clock for you.'
+                  : 'Nice work. Add another task whenever you are ready.',
               actionLabel: 'Add task',
               onAction: () => Navigator.of(context).pushNamed('/add'),
             )
@@ -72,6 +78,7 @@ class HomeScreen extends StatelessWidget {
             for (final task in preview) ...[
               TaskTile(
                 task: task,
+                showDate: true,
                 onToggle: () => state.toggleCompleted(task),
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute(builder: (_) => AddTaskScreen(task: task)),

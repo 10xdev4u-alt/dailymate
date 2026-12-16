@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app_info.dart';
 import '../theme/app_theme.dart';
-import '../widgets/brand_mark.dart';
+
 
 /// Screen 6: what DailyMate is, who built it, and how to get in touch.
 class AboutScreen extends StatelessWidget {
@@ -25,7 +25,15 @@ class AboutScreen extends StatelessWidget {
           Center(
             child: Column(
               children: [
-                const BrandMark(size: 64),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(18),
+                  child: Image.asset(
+                    'assets/icon/app_icon.png',
+                    width: 68,
+                    height: 68,
+                    filterQuality: FilterQuality.high,
+                  ),
+                ),
                 const SizedBox(height: 14),
                 Text(AppInfo.name, style: textTheme.headlineSmall),
                 const SizedBox(height: 4),

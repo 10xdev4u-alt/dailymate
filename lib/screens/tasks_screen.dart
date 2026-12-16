@@ -54,6 +54,7 @@ class _TasksScreenState extends State<TasksScreen> {
       appBar: AppBar(
         title: const Text('My tasks'),
         toolbarHeight: 64,
+        automaticallyImplyLeading: false,
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
