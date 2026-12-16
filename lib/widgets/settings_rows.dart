@@ -4,7 +4,11 @@ import '../theme/app_theme.dart';
 
 /// A titled group of settings rows ("Notifications", "Appearance", …).
 class SettingsSection extends StatelessWidget {
-  const SettingsSection({super.key, required this.title, required this.children});
+  const SettingsSection({
+    super.key,
+    required this.title,
+    required this.children,
+  });
 
   final String title;
   final List<Widget> children;
@@ -20,10 +24,10 @@ class SettingsSection extends StatelessWidget {
           child: Text(
             title.toUpperCase(),
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color: palette.muted,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.8,
-                ),
+              color: palette.muted,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.8,
+            ),
           ),
         ),
         Card(
@@ -105,9 +109,9 @@ class SettingsValueRow extends StatelessWidget {
           Text(
             value,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: onTap == null ? palette.muted : palette.primary,
-                  fontWeight: FontWeight.w600,
-                ),
+              color: onTap == null ? palette.muted : palette.primary,
+              fontWeight: FontWeight.w600,
+            ),
           ),
           if (onTap != null) ...[
             const SizedBox(width: 4),
@@ -142,7 +146,11 @@ class SettingsLinkRow extends StatelessWidget {
       subtitle: subtitle,
       leadingIcon: leadingIcon,
       onTap: onTap,
-      trailing: Icon(Icons.chevron_right_rounded, size: 20, color: palette.muted),
+      trailing: Icon(
+        Icons.chevron_right_rounded,
+        size: 20,
+        color: palette.muted,
+      ),
     );
   }
 }
@@ -189,12 +197,20 @@ class _SettingsRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title, style: textTheme.bodyLarge?.copyWith(fontSize: 15, fontWeight: FontWeight.w500)),
+                  Text(
+                    title,
+                    style: textTheme.bodyLarge?.copyWith(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
                   if (subtitle != null) ...[
                     const SizedBox(height: 3),
                     Text(
                       subtitle!,
-                      style: textTheme.bodySmall?.copyWith(color: palette.muted),
+                      style: textTheme.bodySmall?.copyWith(
+                        color: palette.muted,
+                      ),
                     ),
                   ],
                 ],

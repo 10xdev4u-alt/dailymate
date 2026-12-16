@@ -11,7 +11,7 @@ import 'reminder_service_contract.dart';
 /// once-a-day summary. Both are removed again when the user turns them off.
 class NativeReminderService implements ReminderService {
   NativeReminderService({FlutterLocalNotificationsPlugin? plugin})
-      : _plugin = plugin ?? FlutterLocalNotificationsPlugin();
+    : _plugin = plugin ?? FlutterLocalNotificationsPlugin();
 
   final FlutterLocalNotificationsPlugin _plugin;
 
@@ -22,8 +22,10 @@ class NativeReminderService implements ReminderService {
   /// Tasks are reminded this many minutes before they are due.
   static const _leadTime = Duration(minutes: 10);
 
-  AndroidFlutterLocalNotificationsPlugin? get _android =>
-      _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
+  AndroidFlutterLocalNotificationsPlugin? get _android => _plugin
+      .resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin
+      >();
 
   @override
   Future<void> initialise() async {
@@ -102,7 +104,8 @@ class NativeReminderService implements ReminderService {
     await _plugin.cancel(id: _summaryNotificationId);
     if (!settings.dailySummary) return;
 
-    final delay = _nextOccurrence(settings.summaryTime).difference(DateTime.now());
+    final delay = _nextOccurrence(settings.summaryTime)
+        .difference(DateTime.now());
     await _plugin.zonedSchedule(
       id: _summaryNotificationId,
       title: 'Good morning, ${settings.userName}',
@@ -122,7 +125,13 @@ class NativeReminderService implements ReminderService {
 
   DateTime _nextOccurrence(TimeOfDay time) {
     final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day, time.hour, time.minute);
+    final today = DateTime(
+      now.year,
+      now.month,
+      now.day,
+      time.hour,
+      time.minute,
+    );
     return today.isAfter(now) ? today : today.add(const Duration(days: 1));
   }
 

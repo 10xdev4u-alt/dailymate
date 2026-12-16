@@ -27,7 +27,9 @@ void main() {
     return state;
   }
 
-  testWidgets('home shows the greeting, progress and today\'s tasks', (tester) async {
+  testWidgets('home shows the greeting, progress and today\'s tasks', (
+    tester,
+  ) async {
     await pumpApp(tester);
 
     expect(find.textContaining('Alex'), findsOneWidget);
@@ -69,11 +71,15 @@ void main() {
     expect(find.text('Give your task a title'), findsOneWidget);
   });
 
-  testWidgets('completing a task from the dashboard moves the progress bar', (tester) async {
+  testWidgets('completing a task from the dashboard moves the progress bar', (
+    tester,
+  ) async {
     await pumpApp(tester);
 
     expect(find.text('2 of 6 completed'), findsOneWidget);
-    await tester.tap(find.bySemanticsLabel('Mark "Submit research proposal" as done'));
+    await tester.tap(
+      find.bySemanticsLabel('Mark "Submit research proposal" as done'),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('3 of 6 completed'), findsOneWidget);
@@ -92,6 +98,9 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(state.settings.theme.name, 'dark');
-    expect(Theme.of(tester.element(find.text('Settings').last)).brightness, Brightness.dark);
+    expect(
+      Theme.of(tester.element(find.text('Settings').last)).brightness,
+      Brightness.dark,
+    );
   });
 }

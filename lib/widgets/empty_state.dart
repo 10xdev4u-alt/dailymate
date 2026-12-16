@@ -40,12 +40,19 @@ class EmptyState extends StatelessWidget {
             child: Icon(icon, size: 28, color: palette.primary),
           ),
           const SizedBox(height: 16),
-          Text(title, style: textTheme.titleMedium, textAlign: TextAlign.center),
+          Text(
+            title,
+            style: textTheme.titleMedium,
+            textAlign: TextAlign.center,
+          ),
           const SizedBox(height: 6),
           Text(
             message,
             textAlign: TextAlign.center,
-            style: textTheme.bodySmall?.copyWith(color: palette.muted, height: 1.5),
+            style: textTheme.bodySmall?.copyWith(
+              color: palette.muted,
+              height: 1.5,
+            ),
           ),
           if (actionLabel != null && onAction != null) ...[
             const SizedBox(height: 18),
@@ -54,8 +61,13 @@ class EmptyState extends StatelessWidget {
               style: OutlinedButton.styleFrom(
                 foregroundColor: palette.primary,
                 side: BorderSide(color: palette.primary.withValues(alpha: 0.4)),
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 12,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
               child: Text(actionLabel!),
             ),

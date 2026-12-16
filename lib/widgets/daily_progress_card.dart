@@ -32,7 +32,10 @@ class DailyProgressCard extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            Color.alphaBlend(palette.primary.withValues(alpha: 0.13), palette.surface),
+            Color.alphaBlend(
+              palette.primary.withValues(alpha: 0.13),
+              palette.surface,
+            ),
             palette.surface,
           ],
         ),
@@ -53,13 +56,18 @@ class DailyProgressCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  total == 0 ? 'No tasks yet' : '$completed of $total completed',
+                  total == 0
+                      ? 'No tasks yet'
+                      : '$completed of $total completed',
                   style: textTheme.titleLarge?.copyWith(fontSize: 20),
                 ),
                 const SizedBox(height: 6),
                 Text(
                   message,
-                  style: textTheme.bodySmall?.copyWith(color: palette.muted, height: 1.4),
+                  style: textTheme.bodySmall?.copyWith(
+                    color: palette.muted,
+                    height: 1.4,
+                  ),
                 ),
               ],
             ),

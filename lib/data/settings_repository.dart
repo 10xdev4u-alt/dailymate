@@ -7,7 +7,7 @@ import '../models/app_settings.dart';
 /// Stores the Settings screen choices on the phone as a single JSON blob.
 class SettingsRepository {
   SettingsRepository({Future<SharedPreferences> Function()? preferences})
-      : _preferences = preferences ?? SharedPreferences.getInstance;
+    : _preferences = preferences ?? SharedPreferences.getInstance;
 
   final Future<SharedPreferences> Function() _preferences;
 

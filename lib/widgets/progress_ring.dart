@@ -35,11 +35,11 @@ class ProgressRing extends StatelessWidget {
               child: Text(
                 '$percent%',
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontSize: 17,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: -0.3,
-                      color: palette.primary,
-                    ),
+                  fontSize: 17,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: -0.3,
+                  color: palette.primary,
+                ),
               ),
             ),
           ),

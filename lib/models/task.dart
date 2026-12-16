@@ -32,7 +32,9 @@ class Task {
 
   /// True when the task falls on the same calendar day as [day].
   bool isScheduledOn(DateTime day) =>
-      dueAt.year == day.year && dueAt.month == day.month && dueAt.day == day.day;
+      dueAt.year == day.year &&
+      dueAt.month == day.month &&
+      dueAt.day == day.day;
 
   Task copyWith({
     String? title,
@@ -61,18 +63,19 @@ class Task {
       : copyWith(completed: true, completedAt: now ?? DateTime.now());
 
   Map<String, Object?> toJson() => {
-        'id': id,
-        'title': title,
-        'description': description,
-        'dueAt': dueAt.toIso8601String(),
-        'category': category.name,
-        'completed': completed,
-        'createdAt': createdAt.toIso8601String(),
-        'completedAt': completedAt?.toIso8601String(),
-      };
+    'id': id,
+    'title': title,
+    'description': description,
+    'dueAt': dueAt.toIso8601String(),
+    'category': category.name,
+    'completed': completed,
+    'createdAt': createdAt.toIso8601String(),
+    'completedAt': completedAt?.toIso8601String(),
+  };
 
   factory Task.fromJson(Map<String, Object?> json) {
-    final dueAt = DateTime.tryParse(json['dueAt'] as String? ?? '') ?? DateTime.now();
+    final dueAt =
+        DateTime.tryParse(json['dueAt'] as String? ?? '') ?? DateTime.now();
     return Task(
       id: json['id'] as String? ?? 'task-${dueAt.microsecondsSinceEpoch}',
       title: json['title'] as String? ?? 'Untitled task',
@@ -97,6 +100,13 @@ class Task {
       other.completedAt == completedAt;
 
   @override
-  int get hashCode =>
-      Object.hash(id, title, description, dueAt, category, completed, completedAt);
+  int get hashCode => Object.hash(
+    id,
+    title,
+    description,
+    dueAt,
+    category,
+    completed,
+    completedAt,
+  );
 }

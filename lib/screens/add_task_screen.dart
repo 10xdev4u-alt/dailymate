@@ -34,7 +34,9 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
     super.initState();
     final existing = widget.task;
     _titleController = TextEditingController(text: existing?.title ?? '');
-    _descriptionController = TextEditingController(text: existing?.description ?? '');
+    _descriptionController = TextEditingController(
+      text: existing?.description ?? '',
+    );
     _dueDate = existing?.dueAt ?? DateTime.now();
     _dueTime = existing == null
         ? TimeOfDay(hour: (DateTime.now().hour + 1) % 24, minute: 0)
@@ -126,7 +128,9 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
           children: [
             Text(
-              _isEditing ? 'Change what you need.' : 'Make room for what matters.',
+              _isEditing
+                  ? 'Change what you need.'
+                  : 'Make room for what matters.',
               style: textTheme.headlineSmall?.copyWith(fontSize: 22),
             ),
             const SizedBox(height: 6),
@@ -134,7 +138,10 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
               _isEditing
                   ? 'Update the details and save when it looks right.'
                   : 'Add the details. DailyMate will keep you on track.',
-              style: textTheme.bodyMedium?.copyWith(color: palette.muted, height: 1.45),
+              style: textTheme.bodyMedium?.copyWith(
+                color: palette.muted,
+                height: 1.45,
+              ),
             ),
             const SizedBox(height: 24),
             _FieldLabel(text: 'Task title', required: true),
@@ -165,7 +172,8 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
               maxLines: 5,
               textCapitalization: TextCapitalization.sentences,
               decoration: const InputDecoration(
-                hintText: 'Outline the key findings, update the slides and rehearse.',
+                hintText:
+                    'Outline the key findings, update the slides and rehearse.',
               ),
             ),
             const SizedBox(height: 20),
@@ -221,19 +229,28 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
             const SizedBox(height: 24),
             if (remindersOn)
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 12,
+                ),
                 decoration: BoxDecoration(
                   color: palette.primary.withValues(alpha: 0.07),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(
                   children: [
-                    Icon(Icons.notifications_active_outlined, size: 18, color: palette.primary),
+                    Icon(
+                      Icons.notifications_active_outlined,
+                      size: 18,
+                      color: palette.primary,
+                    ),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
                         'We will remind you 10 minutes before it is due.',
-                        style: textTheme.bodySmall?.copyWith(color: palette.muted),
+                        style: textTheme.bodySmall?.copyWith(
+                          color: palette.muted,
+                        ),
                       ),
                     ),
                   ],
@@ -259,7 +276,11 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
 }
 
 class _FieldLabel extends StatelessWidget {
-  const _FieldLabel({required this.text, this.required = false, this.optional = false});
+  const _FieldLabel({
+    required this.text,
+    this.required = false,
+    this.optional = false,
+  });
 
   final String text;
   final bool required;
@@ -272,14 +293,26 @@ class _FieldLabel extends StatelessWidget {
     return Text.rich(
       TextSpan(
         text: text,
-        style: textTheme.titleSmall?.copyWith(fontSize: 13.5, letterSpacing: 0.1),
+        style: textTheme.titleSmall?.copyWith(
+          fontSize: 13.5,
+          letterSpacing: 0.1,
+        ),
         children: [
           if (required)
-            TextSpan(text: ' *', style: TextStyle(color: palette.primary, fontWeight: FontWeight.w700)),
+            TextSpan(
+              text: ' *',
+              style: TextStyle(
+                color: palette.primary,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
           if (optional)
             TextSpan(
               text: '  optional',
-              style: textTheme.labelSmall?.copyWith(color: palette.muted, fontWeight: FontWeight.w400),
+              style: textTheme.labelSmall?.copyWith(
+                color: palette.muted,
+                fontWeight: FontWeight.w400,
+              ),
             ),
         ],
       ),
@@ -289,7 +322,11 @@ class _FieldLabel extends StatelessWidget {
 
 /// A tappable field that looks like an input but opens a date or time picker.
 class _PickerField extends StatelessWidget {
-  const _PickerField({required this.icon, required this.label, required this.onTap});
+  const _PickerField({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
 
   final IconData icon;
   final String label;
@@ -321,9 +358,9 @@ class _PickerField extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        fontWeight: FontWeight.w500,
-                        color: palette.ink,
-                      ),
+                    fontWeight: FontWeight.w500,
+                    color: palette.ink,
+                  ),
                 ),
               ),
             ],
@@ -335,7 +372,11 @@ class _PickerField extends StatelessWidget {
 }
 
 class _CategoryChip extends StatelessWidget {
-  const _CategoryChip({required this.category, required this.selected, required this.onTap});
+  const _CategoryChip({
+    required this.category,
+    required this.selected,
+    required this.onTap,
+  });
 
   final TaskCategory category;
   final bool selected;
@@ -354,7 +395,9 @@ class _CategoryChip extends StatelessWidget {
           duration: const Duration(milliseconds: 160),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           decoration: BoxDecoration(
-            color: selected ? category.accent.withValues(alpha: 0.14) : palette.surface,
+            color: selected
+                ? category.accent.withValues(alpha: 0.14)
+                : palette.surface,
             borderRadius: BorderRadius.circular(11),
             border: Border.all(
               color: selected ? category.accent : palette.border,
@@ -367,16 +410,19 @@ class _CategoryChip extends StatelessWidget {
               Container(
                 width: 7,
                 height: 7,
-                decoration: BoxDecoration(color: category.accent, shape: BoxShape.circle),
+                decoration: BoxDecoration(
+                  color: category.accent,
+                  shape: BoxShape.circle,
+                ),
               ),
               const SizedBox(width: 8),
               Text(
                 category.label,
                 style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                      fontSize: 13.5,
-                      fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-                      color: selected ? palette.ink : palette.muted,
-                    ),
+                  fontSize: 13.5,
+                  fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                  color: selected ? palette.ink : palette.muted,
+                ),
               ),
             ],
           ),

@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import '../app_info.dart';
 import '../theme/app_theme.dart';
 
-
 /// Screen 6: what DailyMate is, who built it, and how to get in touch.
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
@@ -43,7 +42,10 @@ class AboutScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 10),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 5,
+                  ),
                   decoration: BoxDecoration(
                     color: palette.primary.withValues(alpha: 0.10),
                     borderRadius: BorderRadius.circular(20),
@@ -78,7 +80,11 @@ class AboutScreen extends StatelessWidget {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(Icons.code_rounded, size: 18, color: palette.primary),
+                      Icon(
+                        Icons.code_rounded,
+                        size: 18,
+                        color: palette.primary,
+                      ),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Column(
@@ -86,10 +92,15 @@ class AboutScreen extends StatelessWidget {
                           children: [
                             Text(
                               'Developed by',
-                              style: textTheme.labelSmall?.copyWith(color: palette.muted),
+                              style: textTheme.labelSmall?.copyWith(
+                                color: palette.muted,
+                              ),
                             ),
                             const SizedBox(height: 3),
-                            Text(AppInfo.developer, style: textTheme.titleSmall),
+                            Text(
+                              AppInfo.developer,
+                              style: textTheme.titleSmall,
+                            ),
                           ],
                         ),
                       ),
@@ -102,7 +113,11 @@ class AboutScreen extends StatelessWidget {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(Icons.mail_outline_rounded, size: 18, color: palette.primary),
+                      Icon(
+                        Icons.mail_outline_rounded,
+                        size: 18,
+                        color: palette.primary,
+                      ),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Column(
@@ -110,12 +125,16 @@ class AboutScreen extends StatelessWidget {
                           children: [
                             Text(
                               'Questions or feedback?',
-                              style: textTheme.labelSmall?.copyWith(color: palette.muted),
+                              style: textTheme.labelSmall?.copyWith(
+                                color: palette.muted,
+                              ),
                             ),
                             const SizedBox(height: 3),
                             SelectableText(
                               AppInfo.contactEmail,
-                              style: textTheme.titleSmall?.copyWith(fontSize: 14),
+                              style: textTheme.titleSmall?.copyWith(
+                                fontSize: 14,
+                              ),
                             ),
                           ],
                         ),
@@ -132,12 +151,18 @@ class AboutScreen extends StatelessWidget {
             children: [
               TextButton(
                 onPressed: () => _showLegal(context, _privacyPolicy),
-                child: Text('Privacy policy', style: TextStyle(color: palette.primary)),
+                child: Text(
+                  'Privacy policy',
+                  style: TextStyle(color: palette.primary),
+                ),
               ),
               Text('·', style: TextStyle(color: palette.muted)),
               TextButton(
                 onPressed: () => _showLegal(context, _termsOfUse),
-                child: Text('Terms of use', style: TextStyle(color: palette.primary)),
+                child: Text(
+                  'Terms of use',
+                  style: TextStyle(color: palette.primary),
+                ),
               ),
             ],
           ),
@@ -168,14 +193,18 @@ class AboutScreen extends StatelessWidget {
                   padding: const EdgeInsets.only(bottom: 12),
                   child: Text(
                     paragraph,
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.5),
+                    style: Theme.of(context).textTheme.bodyMedium
+                        ?.copyWith(height: 1.5),
                   ),
                 ),
             ],
           ),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Close')),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('Close'),
+          ),
         ],
       ),
     );

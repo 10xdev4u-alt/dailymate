@@ -46,7 +46,9 @@ class FilterPills<T> extends StatelessWidget {
                     curve: Curves.easeOut,
                     padding: const EdgeInsets.symmetric(vertical: 10),
                     decoration: BoxDecoration(
-                      color: filter == selected ? palette.surface : Colors.transparent,
+                      color: filter == selected
+                          ? palette.surface
+                          : Colors.transparent,
                       borderRadius: BorderRadius.circular(11),
                       boxShadow: filter == selected
                           ? [

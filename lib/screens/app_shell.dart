@@ -48,7 +48,10 @@ class _RootShellState extends State<RootShell> {
               icon: const Icon(Icons.add_rounded),
               label: const Text('Add task'),
             ),
-      bottomNavigationBar: _NavigationBar(selectedIndex: _index, onSelect: _selectTab),
+      bottomNavigationBar: _NavigationBar(
+        selectedIndex: _index,
+        onSelect: _selectTab,
+      ),
     );
   }
 }
@@ -102,12 +105,12 @@ abstract final class Routes {
   static const about = '/about';
 
   static Map<String, WidgetBuilder> get table => {
-        home: (_) => const RootShell(),
-        tasks: (_) => const RootShell(initialTab: 1),
-        settings: (_) => const RootShell(initialTab: 2),
-        add: (_) => const AddTaskScreen(),
-        about: (_) => const AboutScreen(),
-      };
+    home: (_) => const RootShell(),
+    tasks: (_) => const RootShell(initialTab: 1),
+    settings: (_) => const RootShell(initialTab: 2),
+    add: (_) => const AddTaskScreen(),
+    about: (_) => const AboutScreen(),
+  };
 }
 
 /// The app itself: themes come from Settings and are applied immediately.

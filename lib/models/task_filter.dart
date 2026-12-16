@@ -11,8 +11,8 @@ enum TaskFilter {
   final String label;
 
   bool matches(Task task) => switch (this) {
-        TaskFilter.all => true,
-        TaskFilter.pending => !task.completed,
-        TaskFilter.completed => task.completed,
-      };
+    TaskFilter.all => true,
+    TaskFilter.pending => !task.completed,
+    TaskFilter.completed => task.completed,
+  };
 }

@@ -19,10 +19,20 @@ class BrandMark extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [palette.primary, Color.alphaBlend(Colors.black.withValues(alpha: 0.22), palette.primary)],
+          colors: [
+            palette.primary,
+            Color.alphaBlend(
+              Colors.black.withValues(alpha: 0.22),
+              palette.primary,
+            ),
+          ],
         ),
       ),
-      child: Icon(Icons.check_rounded, size: size * 0.58, color: palette.onPrimary),
+      child: Icon(
+        Icons.check_rounded,
+        size: size * 0.58,
+        color: palette.onPrimary,
+      ),
     );
   }
 }
@@ -39,10 +49,8 @@ class BrandLockup extends StatelessWidget {
         const SizedBox(width: 10),
         Text(
           'DailyMate',
-          style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.w700,
-                letterSpacing: -0.4,
-              ),
+          style: Theme.of(context).textTheme.titleLarge
+              ?.copyWith(fontWeight: FontWeight.w700, letterSpacing: -0.4),
         ),
       ],
     );

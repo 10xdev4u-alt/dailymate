@@ -112,17 +112,18 @@ abstract final class AppTheme {
   static ThemeData dark() => _build(Brightness.dark, AppPalette.dark);
 
   static ThemeData _build(Brightness brightness, AppPalette palette) {
-    final scheme = ColorScheme.fromSeed(
-      seedColor: palette.primary,
-      brightness: brightness,
-    ).copyWith(
-      primary: palette.primary,
-      onPrimary: palette.onPrimary,
-      surface: palette.surface,
-      onSurface: palette.ink,
-      surfaceContainerHighest: palette.surfaceMuted,
-      outline: palette.border,
-    );
+    final scheme =
+        ColorScheme.fromSeed(
+          seedColor: palette.primary,
+          brightness: brightness,
+        ).copyWith(
+          primary: palette.primary,
+          onPrimary: palette.onPrimary,
+          surface: palette.surface,
+          onSurface: palette.ink,
+          surfaceContainerHighest: palette.surfaceMuted,
+          outline: palette.border,
+        );
 
     final textTheme = _textTheme(palette);
 
@@ -153,14 +154,20 @@ abstract final class AppTheme {
           side: BorderSide(color: palette.border),
         ),
       ),
-      dividerTheme: DividerThemeData(color: palette.border, thickness: 1, space: 1),
+      dividerTheme: DividerThemeData(
+        color: palette.border,
+        thickness: 1,
+        space: 1,
+      ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           backgroundColor: palette.primary,
           foregroundColor: palette.onPrimary,
           minimumSize: const Size.fromHeight(54),
           textStyle: textTheme.labelLarge?.copyWith(fontSize: 15),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
         ),
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
@@ -173,7 +180,10 @@ abstract final class AppTheme {
         filled: true,
         fillColor: palette.surfaceMuted,
         hintStyle: textTheme.bodyLarge?.copyWith(color: palette.muted),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 16,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
           borderSide: BorderSide(color: palette.border),
@@ -198,27 +208,37 @@ abstract final class AppTheme {
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: palette.surface,
         surfaceTintColor: Colors.transparent,
-        indicatorColor: palette.primary.withValues(alpha: brightness == Brightness.light ? 0.12 : 0.22),
+        indicatorColor: palette.primary.withValues(
+          alpha: brightness == Brightness.light ? 0.12 : 0.22,
+        ),
         height: 68,
         elevation: 0,
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
         labelTextStyle: WidgetStatePropertyAll(
           textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w600),
         ),
-        iconTheme: WidgetStatePropertyAll(IconThemeData(color: palette.muted, size: 24)),
+        iconTheme: WidgetStatePropertyAll(
+          IconThemeData(color: palette.muted, size: 24),
+        ),
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: brightness == Brightness.light ? palette.ink : palette.surfaceMuted,
+        backgroundColor: brightness == Brightness.light
+            ? palette.ink
+            : palette.surfaceMuted,
         contentTextStyle: textTheme.bodyMedium?.copyWith(
           color: brightness == Brightness.light ? Colors.white : palette.ink,
         ),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        actionTextColor: brightness == Brightness.light ? const Color(0xFFC3C7FF) : palette.primary,
+        actionTextColor: brightness == Brightness.light
+            ? const Color(0xFFC3C7FF)
+            : palette.primary,
       ),
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith(
-          (states) => states.contains(WidgetState.selected) ? palette.onPrimary : palette.muted,
+          (states) => states.contains(WidgetState.selected)
+              ? palette.onPrimary
+              : palette.muted,
         ),
         trackColor: WidgetStateProperty.resolveWith(
           (states) => states.contains(WidgetState.selected)
@@ -226,7 +246,9 @@ abstract final class AppTheme {
               : palette.surfaceMuted,
         ),
         trackOutlineColor: WidgetStateProperty.resolveWith(
-          (states) => states.contains(WidgetState.selected) ? palette.primary : palette.border,
+          (states) => states.contains(WidgetState.selected)
+              ? palette.primary
+              : palette.border,
         ),
       ),
     );
@@ -235,18 +257,82 @@ abstract final class AppTheme {
   static TextTheme _textTheme(AppPalette palette) {
     final ink = palette.ink;
     return TextTheme(
-      displaySmall: TextStyle(fontSize: 32, height: 1.15, fontWeight: FontWeight.w700, letterSpacing: -0.8, color: ink),
-      headlineMedium: TextStyle(fontSize: 26, height: 1.2, fontWeight: FontWeight.w700, letterSpacing: -0.5, color: ink),
-      headlineSmall: TextStyle(fontSize: 22, height: 1.25, fontWeight: FontWeight.w700, letterSpacing: -0.3, color: ink),
-      titleLarge: TextStyle(fontSize: 19, height: 1.3, fontWeight: FontWeight.w600, letterSpacing: -0.2, color: ink),
-      titleMedium: TextStyle(fontSize: 16, height: 1.35, fontWeight: FontWeight.w600, color: ink),
-      titleSmall: TextStyle(fontSize: 14, height: 1.35, fontWeight: FontWeight.w600, color: ink),
-      bodyLarge: TextStyle(fontSize: 15.5, height: 1.5, fontWeight: FontWeight.w400, color: ink),
-      bodyMedium: TextStyle(fontSize: 14, height: 1.45, fontWeight: FontWeight.w400, color: ink),
-      bodySmall: TextStyle(fontSize: 12.5, height: 1.4, fontWeight: FontWeight.w400, color: palette.muted),
-      labelLarge: TextStyle(fontSize: 14, height: 1.2, fontWeight: FontWeight.w600, color: ink),
-      labelMedium: TextStyle(fontSize: 12.5, height: 1.2, fontWeight: FontWeight.w600, color: palette.muted),
-      labelSmall: TextStyle(fontSize: 11.5, height: 1.2, fontWeight: FontWeight.w500, color: palette.muted),
+      displaySmall: TextStyle(
+        fontSize: 32,
+        height: 1.15,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.8,
+        color: ink,
+      ),
+      headlineMedium: TextStyle(
+        fontSize: 26,
+        height: 1.2,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.5,
+        color: ink,
+      ),
+      headlineSmall: TextStyle(
+        fontSize: 22,
+        height: 1.25,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.3,
+        color: ink,
+      ),
+      titleLarge: TextStyle(
+        fontSize: 19,
+        height: 1.3,
+        fontWeight: FontWeight.w600,
+        letterSpacing: -0.2,
+        color: ink,
+      ),
+      titleMedium: TextStyle(
+        fontSize: 16,
+        height: 1.35,
+        fontWeight: FontWeight.w600,
+        color: ink,
+      ),
+      titleSmall: TextStyle(
+        fontSize: 14,
+        height: 1.35,
+        fontWeight: FontWeight.w600,
+        color: ink,
+      ),
+      bodyLarge: TextStyle(
+        fontSize: 15.5,
+        height: 1.5,
+        fontWeight: FontWeight.w400,
+        color: ink,
+      ),
+      bodyMedium: TextStyle(
+        fontSize: 14,
+        height: 1.45,
+        fontWeight: FontWeight.w400,
+        color: ink,
+      ),
+      bodySmall: TextStyle(
+        fontSize: 12.5,
+        height: 1.4,
+        fontWeight: FontWeight.w400,
+        color: palette.muted,
+      ),
+      labelLarge: TextStyle(
+        fontSize: 14,
+        height: 1.2,
+        fontWeight: FontWeight.w600,
+        color: ink,
+      ),
+      labelMedium: TextStyle(
+        fontSize: 12.5,
+        height: 1.2,
+        fontWeight: FontWeight.w600,
+        color: palette.muted,
+      ),
+      labelSmall: TextStyle(
+        fontSize: 11.5,
+        height: 1.2,
+        fontWeight: FontWeight.w500,
+        color: palette.muted,
+      ),
     );
   }
 }

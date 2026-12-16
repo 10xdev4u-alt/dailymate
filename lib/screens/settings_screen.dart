@@ -48,7 +48,9 @@ class SettingsScreen extends StatelessWidget {
                 value: settings.taskReminders,
                 onChanged: (value) async {
                   if (value) await reminderService.requestPermission();
-                  await state.updateSettings(settings.copyWith(taskReminders: value));
+                  await state.updateSettings(
+                    settings.copyWith(taskReminders: value),
+                  );
                 },
               ),
               SettingsToggleRow(
@@ -57,12 +59,16 @@ class SettingsScreen extends StatelessWidget {
                 value: settings.dailySummary,
                 onChanged: (value) async {
                   if (value) await reminderService.requestPermission();
-                  await state.updateSettings(settings.copyWith(dailySummary: value));
+                  await state.updateSettings(
+                    settings.copyWith(dailySummary: value),
+                  );
                 },
               ),
               SettingsValueRow(
                 title: 'Summary time',
-                subtitle: settings.dailySummary ? 'Every morning' : 'Turn the daily summary on first',
+                subtitle: settings.dailySummary
+                    ? 'Every morning'
+                    : 'Turn the daily summary on first',
                 value: Dates.clock(settings.summaryTime),
                 onTap: settings.dailySummary
                     ? () => _pickSummaryTime(context, state, settings)
@@ -126,7 +132,10 @@ class SettingsScreen extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
               child: Align(
                 alignment: Alignment.centerLeft,
-                child: Text('Theme', style: Theme.of(context).textTheme.titleMedium),
+                child: Text(
+                  'Theme',
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
               ),
             ),
             for (final preference in ThemePreference.values)
@@ -208,7 +217,10 @@ class SettingsScreen extends StatelessWidget {
           onSubmitted: (value) => Navigator.of(context).pop(value),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('Cancel'),
+          ),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(controller.text),
             child: const Text('Save'),

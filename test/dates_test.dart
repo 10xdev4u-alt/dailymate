@@ -14,13 +14,25 @@ void main() {
     final now = DateTime(2026, 12, 8, 9);
 
     test('names today and tomorrow instead of a date', () {
-      expect(Dates.dueLabel(DateTime(2026, 12, 8, 11, 59), now: now), 'Today, 11:59 AM');
-      expect(Dates.dueLabel(DateTime(2026, 12, 9, 9), now: now), 'Tomorrow, 9:00 AM');
-      expect(Dates.dueLabel(DateTime(2026, 12, 7, 18, 30), now: now), 'Yesterday, 6:30 PM');
+      expect(
+        Dates.dueLabel(DateTime(2026, 12, 8, 11, 59), now: now),
+        'Today, 11:59 AM',
+      );
+      expect(
+        Dates.dueLabel(DateTime(2026, 12, 9, 9), now: now),
+        'Tomorrow, 9:00 AM',
+      );
+      expect(
+        Dates.dueLabel(DateTime(2026, 12, 7, 18, 30), now: now),
+        'Yesterday, 6:30 PM',
+      );
     });
 
     test('falls back to a weekday and date further out', () {
-      expect(Dates.dueLabel(DateTime(2026, 12, 10, 14), now: now), 'Thu, 10 Dec, 2:00 PM');
+      expect(
+        Dates.dueLabel(DateTime(2026, 12, 10, 14), now: now),
+        'Thu, 10 Dec, 2:00 PM',
+      );
     });
   });
 

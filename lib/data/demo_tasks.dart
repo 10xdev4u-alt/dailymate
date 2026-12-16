@@ -13,9 +13,17 @@ List<Task> demoTasksFor(DateTime now) {
 
   DateTime around(int minutesFromNow) {
     final target = now.add(Duration(minutes: minutesFromNow));
-    if (target.isBefore(firstMoment)) return firstMoment;
-    if (target.isAfter(lastMoment)) return lastMoment;
-    return DateTime(target.year, target.month, target.day, target.hour, target.minute);
+    // Round to a quarter hour so the sample day reads like a planned day.
+    final rounded = DateTime(
+      target.year,
+      target.month,
+      target.day,
+      target.hour,
+      (target.minute / 15).round() * 15,
+    );
+    if (rounded.isBefore(firstMoment)) return firstMoment;
+    if (rounded.isAfter(lastMoment)) return lastMoment;
+    return rounded;
   }
 
   Task task({
@@ -59,7 +67,8 @@ List<Task> demoTasksFor(DateTime now) {
       title: 'Prepare economics presentation',
       minutesFromNow: 60,
       category: TaskCategory.study,
-      description: 'Outline the key findings, update the slides and rehearse '
+      description:
+          'Outline the key findings, update the slides and rehearse '
           'the 10-minute presentation.',
     ),
     task(

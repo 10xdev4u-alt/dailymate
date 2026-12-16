@@ -62,7 +62,9 @@ class TaskTile extends StatelessWidget {
                           height: 1.3,
                           fontWeight: FontWeight.w600,
                           color: task.completed ? palette.muted : palette.ink,
-                          decoration: task.completed ? TextDecoration.lineThrough : null,
+                          decoration: task.completed
+                              ? TextDecoration.lineThrough
+                              : null,
                           decorationColor: palette.muted,
                         ),
                       ),
@@ -73,7 +75,9 @@ class TaskTile extends StatelessWidget {
                             width: 6,
                             height: 6,
                             decoration: BoxDecoration(
-                              color: task.completed ? palette.muted : task.category.accent,
+                              color: task.completed
+                                  ? palette.muted
+                                  : task.category.accent,
                               shape: BoxShape.circle,
                             ),
                           ),
@@ -84,8 +88,12 @@ class TaskTile extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: textTheme.bodySmall?.copyWith(
-                                color: task.isOverdue ? palette.warning : palette.muted,
-                                fontWeight: task.isOverdue ? FontWeight.w600 : FontWeight.w400,
+                                color: task.isOverdue
+                                    ? palette.warning
+                                    : palette.muted,
+                                fontWeight: task.isOverdue
+                                    ? FontWeight.w600
+                                    : FontWeight.w400,
                               ),
                             ),
                           ),
@@ -157,7 +165,11 @@ class CompletionCheckbox extends StatelessWidget {
                 ),
               ),
               child: completed
-                  ? Icon(Icons.check_rounded, size: 17, color: palette.onPrimary)
+                  ? Icon(
+                      Icons.check_rounded,
+                      size: 17,
+                      color: palette.onPrimary,
+                    )
                   : null,
             ),
           ),

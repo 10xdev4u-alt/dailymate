@@ -12,10 +12,10 @@ enum ThemePreference {
   final String hint;
 
   ThemeMode get mode => switch (this) {
-        ThemePreference.system => ThemeMode.system,
-        ThemePreference.light => ThemeMode.light,
-        ThemePreference.dark => ThemeMode.dark,
-      };
+    ThemePreference.system => ThemeMode.system,
+    ThemePreference.light => ThemeMode.light,
+    ThemePreference.dark => ThemeMode.dark,
+  };
 
   static ThemePreference fromStorage(Object? value) {
     return values.firstWhere(
@@ -72,20 +72,22 @@ class AppSettings {
   }
 
   Map<String, Object?> toJson() => {
-        'theme': theme.name,
-        'taskReminders': taskReminders,
-        'dailySummary': dailySummary,
-        'summaryTime': _formatTime(summaryTime),
-        'startWeekOn': startWeekOn,
-        'userName': userName,
-      };
+    'theme': theme.name,
+    'taskReminders': taskReminders,
+    'dailySummary': dailySummary,
+    'summaryTime': _formatTime(summaryTime),
+    'startWeekOn': startWeekOn,
+    'userName': userName,
+  };
 
   factory AppSettings.fromJson(Map<String, Object?> json) {
     return AppSettings(
       theme: ThemePreference.fromStorage(json['theme']),
       taskReminders: json['taskReminders'] as bool? ?? true,
       dailySummary: json['dailySummary'] as bool? ?? true,
-      summaryTime: _parseTime(json['summaryTime'] as String?) ?? const TimeOfDay(hour: 8, minute: 0),
+      summaryTime:
+          _parseTime(json['summaryTime'] as String?) ??
+          const TimeOfDay(hour: 8, minute: 0),
       startWeekOn: json['startWeekOn'] as int? ?? DateTime.monday,
       userName: (json['userName'] as String?)?.trim().isNotEmpty == true
           ? json['userName'] as String

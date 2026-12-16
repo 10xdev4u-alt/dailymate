@@ -22,10 +22,10 @@ class _TasksScreenState extends State<TasksScreen> {
   TaskFilter _filter = TaskFilter.all;
 
   String _emptyMessage(TaskFilter filter) => switch (filter) {
-        TaskFilter.all => 'Add your first task and it will show up here.',
-        TaskFilter.pending => 'Everything is done. Enjoy the quiet.',
-        TaskFilter.completed => 'Finished tasks will collect here.',
-      };
+    TaskFilter.all => 'Add your first task and it will show up here.',
+    TaskFilter.pending => 'Everything is done. Enjoy the quiet.',
+    TaskFilter.completed => 'Finished tasks will collect here.',
+  };
 
   Future<void> _delete(AppState state, Task task, BuildContext context) async {
     final messenger = ScaffoldMessenger.of(context);
@@ -72,7 +72,9 @@ class _TasksScreenState extends State<TasksScreen> {
                 Text(
                   '$completedCount completed',
                   style: textTheme.bodySmall?.copyWith(
-                    color: completedCount == 0 ? palette.muted : palette.success,
+                    color: completedCount == 0
+                        ? palette.muted
+                        : palette.success,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -101,7 +103,9 @@ class _TasksScreenState extends State<TasksScreen> {
                             : Icons.checklist_rounded,
                         title: 'Nothing here yet',
                         message: _emptyMessage(_filter),
-                        actionLabel: _filter == TaskFilter.all ? 'Add task' : null,
+                        actionLabel: _filter == TaskFilter.all
+                            ? 'Add task'
+                            : null,
                         onAction: _filter == TaskFilter.all
                             ? () => Navigator.of(context).pushNamed('/add')
                             : null,
@@ -117,14 +121,18 @@ class _TasksScreenState extends State<TasksScreen> {
                       return Dismissible(
                         key: ValueKey(task.id),
                         direction: DismissDirection.endToStart,
-                        background: _DeleteBackground(borderRadius: BorderRadius.circular(18)),
+                        background: _DeleteBackground(
+                          borderRadius: BorderRadius.circular(18),
+                        ),
                         onDismissed: (_) => _delete(state, task, context),
                         child: TaskTile(
                           task: task,
                           showDate: true,
                           onToggle: () => state.toggleCompleted(task),
                           onTap: () => Navigator.of(context).push(
-                            MaterialPageRoute(builder: (_) => AddTaskScreen(task: task)),
+                            MaterialPageRoute(
+                              builder: (_) => AddTaskScreen(task: task),
+                            ),
                           ),
                         ),
                       );

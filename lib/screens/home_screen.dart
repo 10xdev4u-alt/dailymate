@@ -42,7 +42,10 @@ class HomeScreen extends StatelessWidget {
         children: [
           Text(
             '${Dates.greeting(now)}, ${state.settings.userName}',
-            style: textTheme.headlineSmall?.copyWith(fontSize: 24, letterSpacing: -0.5),
+            style: textTheme.headlineSmall?.copyWith(
+              fontSize: 24,
+              letterSpacing: -0.5,
+            ),
           ),
           const SizedBox(height: 4),
           Text(
@@ -67,7 +70,9 @@ class HomeScreen extends StatelessWidget {
               icon: todayTasks.isEmpty
                   ? Icons.event_available_rounded
                   : Icons.task_alt_rounded,
-              title: todayTasks.isEmpty ? 'Nothing scheduled today' : 'Everything is done',
+              title: todayTasks.isEmpty
+                  ? 'Nothing scheduled today'
+                  : 'Everything is done',
               message: todayTasks.isEmpty
                   ? 'Add a task and DailyMate will keep an eye on the clock for you.'
                   : 'Nice work. Add another task whenever you are ready.',
@@ -92,7 +97,9 @@ class HomeScreen extends StatelessWidget {
               child: TextButton(
                 onPressed: onViewAllTasks,
                 style: TextButton.styleFrom(foregroundColor: palette.primary),
-                child: Text('$hiddenCount more task${hiddenCount == 1 ? '' : 's'} today'),
+                child: Text(
+                  '$hiddenCount more task${hiddenCount == 1 ? '' : 's'} today',
+                ),
               ),
             ),
         ],

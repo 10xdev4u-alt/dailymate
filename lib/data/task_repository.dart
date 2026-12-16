@@ -11,7 +11,7 @@ import '../models/task.dart';
 /// closed, and the app only ever holds a handful of tasks.
 class TaskRepository {
   TaskRepository({Future<SharedPreferences> Function()? preferences})
-      : _preferences = preferences ?? SharedPreferences.getInstance;
+    : _preferences = preferences ?? SharedPreferences.getInstance;
 
   final Future<SharedPreferences> Function() _preferences;
 

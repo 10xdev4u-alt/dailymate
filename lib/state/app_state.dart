@@ -60,7 +60,8 @@ class AppState extends ChangeNotifier {
   List<Task> filteredTasks(TaskFilter filter) =>
       _sorted(_tasks.where(filter.matches).toList());
 
-  int get completedTodayCount => todayTasks.where((task) => task.completed).length;
+  int get completedTodayCount =>
+      todayTasks.where((task) => task.completed).length;
 
   int get todayTaskCount => todayTasks.length;
 
@@ -69,11 +70,15 @@ class AppState extends ChangeNotifier {
       todayTaskCount == 0 ? 0 : completedTodayCount / todayTaskCount;
 
   String dailyProgressMessage() {
-    if (todayTaskCount == 0) return 'Nothing scheduled yet. Add your first task.';
+    if (todayTaskCount == 0) {
+      return 'Nothing scheduled yet. Add your first task.';
+    }
     if (completedTodayCount == todayTaskCount) {
       return 'Everything done. Enjoy the rest of your day.';
     }
-    if (completedTodayCount == 0) return 'A fresh day. Pick one task and start.';
+    if (completedTodayCount == 0) {
+      return 'A fresh day. Pick one task and start.';
+    }
     if (todayProgress >= 0.5) return 'More than halfway there.';
     return 'Keep the momentum going.';
   }
@@ -81,7 +86,9 @@ class AppState extends ChangeNotifier {
   // -------------------------------------------------------------- mutations
 
   Future<void> saveTask(Task task) async {
-    final existingIndex = _tasks.indexWhere((candidate) => candidate.id == task.id);
+    final existingIndex = _tasks.indexWhere(
+      (candidate) => candidate.id == task.id,
+    );
     if (existingIndex == -1) {
       _tasks = [..._tasks, task];
     } else {
@@ -89,7 +96,10 @@ class AppState extends ChangeNotifier {
     }
     notifyListeners();
     await _persistTasks();
-    await _reminders.scheduleTaskReminder(task, enabled: _settings.taskReminders);
+    await _reminders.scheduleTaskReminder(
+      task,
+      enabled: _settings.taskReminders,
+    );
   }
 
   Future<void> toggleCompleted(Task task) async {
@@ -99,7 +109,10 @@ class AppState extends ChangeNotifier {
     _tasks = [..._tasks]..[index] = toggled;
     notifyListeners();
     await _persistTasks();
-    await _reminders.scheduleTaskReminder(toggled, enabled: _settings.taskReminders);
+    await _reminders.scheduleTaskReminder(
+      toggled,
+      enabled: _settings.taskReminders,
+    );
   }
 
   /// Removes [task] and returns the index it sat at, so the UI can offer undo.
@@ -120,7 +133,10 @@ class AppState extends ChangeNotifier {
     _tasks = restored;
     notifyListeners();
     await _persistTasks();
-    await _reminders.scheduleTaskReminder(task, enabled: _settings.taskReminders);
+    await _reminders.scheduleTaskReminder(
+      task,
+      enabled: _settings.taskReminders,
+    );
   }
 
   Future<void> updateSettings(AppSettings settings) async {

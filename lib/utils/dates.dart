@@ -11,7 +11,8 @@ abstract final class Dates {
   }
 
   /// "Tuesday, 8 December 2026"
-  static String longDate(DateTime day) => DateFormat('EEEE, d MMMM y').format(day);
+  static String longDate(DateTime day) =>
+      DateFormat('EEEE, d MMMM y').format(day);
 
   /// "Tue, 8 Dec"
   static String shortDate(DateTime day) => DateFormat('EEE, d MMM').format(day);
@@ -21,7 +22,8 @@ abstract final class Dates {
 
   /// "8:00 AM"
   static String clock(TimeOfDay value) =>
-      DateFormat('h:mm a').format(DateTime(2000, 1, 1, value.hour, value.minute));
+      DateFormat('h:mm a')
+          .format(DateTime(2000, 1, 1, value.hour, value.minute));
 
   /// "Today, 11:59 AM", "Tomorrow, 9:00 AM" or "Wed, 9 Dec, 2:00 PM".
   static String dueLabel(DateTime dueAt, {DateTime? now}) {

@@ -4,7 +4,12 @@ import '../theme/app_theme.dart';
 
 /// "Today's tasks" on the left, an optional "View all" action on the right.
 class SectionHeader extends StatelessWidget {
-  const SectionHeader({super.key, required this.title, this.actionLabel, this.onAction});
+  const SectionHeader({
+    super.key,
+    required this.title,
+    this.actionLabel,
+    this.onAction,
+  });
 
   final String title;
   final String? actionLabel;
@@ -27,9 +32,9 @@ class SectionHeader extends StatelessWidget {
               minimumSize: const Size(0, 36),
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               textStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
-                    color: palette.primary,
-                    fontWeight: FontWeight.w600,
-                  ),
+                color: palette.primary,
+                fontWeight: FontWeight.w600,
+              ),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,

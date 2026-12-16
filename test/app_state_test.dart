@@ -15,10 +15,10 @@ void main() {
   late AppState state;
 
   AppState buildState() => AppState(
-        taskRepository: TaskRepository(),
-        settingsRepository: SettingsRepository(),
-        reminders: NoopReminderService(),
-      );
+    taskRepository: TaskRepository(),
+    settingsRepository: SettingsRepository(),
+    reminders: NoopReminderService(),
+  );
 
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
@@ -54,7 +54,10 @@ void main() {
       final reopened = buildState();
       await reopened.load();
 
-      expect(reopened.tasks.map((task) => task.title), contains('Call the bank'));
+      expect(
+        reopened.tasks.map((task) => task.title),
+        contains('Call the bank'),
+      );
     });
 
     test('toggleCompleted updates progress and is persisted', () async {
@@ -64,13 +67,21 @@ void main() {
       await state.toggleCompleted(pending);
 
       expect(state.completedTodayCount, before + 1);
-      expect(state.tasks.firstWhere((task) => task.id == pending.id).completed, isTrue);
+      expect(
+        state.tasks.firstWhere((task) => task.id == pending.id).completed,
+        isTrue,
+      );
 
       final reopened = buildState();
       await reopened.load();
-      expect(reopened.tasks.firstWhere((task) => task.id == pending.id).completed, isTrue);
+      expect(
+        reopened.tasks.firstWhere((task) => task.id == pending.id).completed,
+        isTrue,
+      );
 
-      await state.toggleCompleted(state.tasks.firstWhere((task) => task.id == pending.id));
+      await state.toggleCompleted(
+        state.tasks.firstWhere((task) => task.id == pending.id),
+      );
       expect(state.completedTodayCount, before);
     });
 
@@ -95,8 +106,14 @@ void main() {
       final done = state.tasks.firstWhere((task) => task.completed);
       await state.saveTask(done.copyWith(title: 'Renamed'));
 
-      expect(state.tasks.firstWhere((task) => task.id == done.id).completed, isTrue);
-      expect(state.tasks.firstWhere((task) => task.id == done.id).title, 'Renamed');
+      expect(
+        state.tasks.firstWhere((task) => task.id == done.id).completed,
+        isTrue,
+      );
+      expect(
+        state.tasks.firstWhere((task) => task.id == done.id).title,
+        'Renamed',
+      );
     });
   });
 
@@ -124,6 +141,9 @@ void main() {
     for (final task in state.todayTasks.where((task) => !task.completed)) {
       await state.toggleCompleted(task);
     }
-    expect(state.dailyProgressMessage(), 'Everything done. Enjoy the rest of your day.');
+    expect(
+      state.dailyProgressMessage(),
+      'Everything done. Enjoy the rest of your day.',
+    );
   });
 }
