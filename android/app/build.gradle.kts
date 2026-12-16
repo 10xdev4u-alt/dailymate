@@ -6,7 +6,8 @@ plugins {
 
 android {
     namespace = "com.theaidev.dailymate"
-    compileSdk = flutter.compileSdkVersion
+    // The notification plugin and androidx.core ask for API 37.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
